@@ -1,13 +1,15 @@
 services:
   app:
-    build: ./app
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    command: python app.py
     ports:
-      - "8081:8080"     # ✅ змінено порт
+      - "8080:80"
     environment:
-      - APP_ENV=production   # ✅ додана змінна середовища
-    restart: always          # ✅ додано restart policy
-    healthcheck:             # ✅ додано healthcheck
-      test: ["CMD", "curl", "-f", "http://localhost:8080"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
+      MODE: "base"
+    restart: always
+    environment:
+  - APP_ENV=production
+
